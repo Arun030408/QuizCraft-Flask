@@ -1,0 +1,107 @@
+
+{% extends "base.html" %}
+
+{% block title %}QuizCraft | Answer History{% endblock %}
+{% block page_heading %}Your answer history{% endblock %}
+
+{% block content %}
+
+<section class="section-heading">
+    <div>
+        <span class="eyebrow">YOUR LEARNING RECORD</span>
+        <h2>Previous quiz attempts</h2>
+    </div>
+    <a class="secondary-btn" href="{{ url_for('stats') }}">
+        Statistics →
+    </a>
+</section>
+
+{% if results %}
+
+<div class="history-list">
+
+    {% for attempt in results %}
+
+    <article class="history-row">
+
+        <div>
+            <b>{{ attempt.player }} — {{ attempt.deck }}</b>
+
+            <small>
+                {{ attempt.date }}
+            </small>
+
+            <small>
+                Score: {{ attempt.score }} / {{ attempt.total }}
+                ({{ attempt.percentage }}%)
+            </small>
+
+            {% if attempt.answers %}
+
+            <details style="margin-top:12px;">
+                <summary style="cursor:pointer;">
+                    View question-by-question review
+                </summary>
+
+                <div style="margin-top:12px;">
+
+                    {% for item in attempt.answers %}
+
+                    <p>
+                        <b>{{ loop.index }}. {{ item.question }}</b>
+                    </p>
+
+                    <small>
+                        Your answer: {{ item.submitted or "Not answered" }}
+                    </small>
+
+                    <br>
+
+                    {% if not item.is_correct %}
+                    <small>
+                        Correct answer: {{ item.correct_answer }}
+                    </small>
+                    {% endif %}
+
+                    <p>
+                        {% if item.is_correct %}
+                        <span class="success-text">Correct ✓</span>
+                        {% else %}
+                        <span style="color:#f0443e;">Incorrect ✕</span>
+                        {% endif %}
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+            </details>
+
+            {% else %}
+
+            <small class="muted">
+                Individual answer history unavailable for this older attempt.
+            </small>
+
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+    <h3>No quiz history yet</h3>
+    <p>Complete a quiz to build your learning history.</p>
+    <a class="primary-btn" href="{{ url_for('home') }}">
+        Start learning →
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

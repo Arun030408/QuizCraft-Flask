@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}QuizCraft{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">Q</span><span>QuizCraft</span></a>
+    <div class="side-label">YOUR LEARNING SPACE</div>
+    <div class="course-chip"><span class="course-icon">Py</span><span><b>Python Quiz Trainer</b><small><i class="live-dot"></i> Learning in progress</small></span></div>
+
+    <nav class="nav">
+      <a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}"><span>⌂</span> Home</a>
+      <a class="{{ 'active' if request.endpoint == 'stats' else '' }}" href="{{ url_for('stats') }}"><span>▤</span> My Statistics</a>
+      <a class="{{ 'active' if request.endpoint == 'history' else '' }}" href="{{ url_for('history') }}"><span>◷</span> Answer History</a>
+      <a href="{{ url_for('home') }}#decks"><span>◇</span> Quiz Decks</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="side-label">KEEP GOING</div>
+      <p class="side-note">Small steps. Strong progress.</p>
+      <div class="profile"><span class="avatar">Q</span><span><b>QuizCraft Learner</b><small>Python learner</small></span></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><span class="eyebrow">QUIZCRAFT / LEARNING DASHBOARD</span><h2>{% block page_heading %}Overview{% endblock %}</h2></div>
+      <a class="top-link" href="{{ url_for('stats') }}">View progress <span>↗</span></a>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>QUIZCRAFT <span>•</span> LEARN. PRACTICE. IMPROVE.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

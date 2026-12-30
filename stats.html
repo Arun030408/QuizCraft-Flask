@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}QuizCraft | Statistics{% endblock %}
+{% block page_heading %}Your statistics{% endblock %}
+
+{% block content %}
+
+<section class="stats-overview">
+
+    <div class="stat-tile">
+        <span>TOTAL ATTEMPTS</span>
+        <b>{{ attempts }}</b>
+    </div>
+
+    <div class="stat-tile">
+        <span>OVERALL BEST</span>
+        <b>{{ best|int }}%</b>
+    </div>
+
+    <div class="stat-tile">
+        <span>PLAYERS</span>
+        <b>{{ player_stats|length }}</b>
+    </div>
+
+</section>
+
+
+<section class="section-heading">
+    <div>
+        <span class="eyebrow">PLAYER PERFORMANCE</span>
+        <h2>Individual statistics</h2>
+    </div>
+</section>
+
+
+{% if player_stats %}
+
+<div class="history-list">
+
+    {% for player, stats in player_stats.items() %}
+
+    <article class="history-row">
+
+        <div>
+            <b>{{ player }}</b>
+            <small>Quiz attempts: {{ stats.attempts }}</small>
+        </div>
+
+        <div class="history-score">
+            <b>{{ stats.best|round(1) }}%</b>
+            <small>Personal best</small>
+        </div>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+    <h3>No player statistics yet</h3>
+    <p>Complete a quiz to see player performance.</p>
+</div>
+
+{% endif %}
+
+
+<section class="section-heading">
+    <div>
+        <span class="eyebrow">YOUR LEARNING HISTORY</span>
+        <h2>Recent quiz attempts</h2>
+    </div>
+</section>
+
+
+{% if results %}
+
+<div class="history-list">
+
+    {% for item in results %}
+
+    <article class="history-row">
+
+        <div>
+            <b>{{ item.deck }}</b>
+            <small>{{ item.date }} · {{ item.player }}</small>
+        </div>
+
+        <div class="history-score">
+            <b>{{ item.score }} / {{ item.total }}</b>
+            <small>{{ item.percentage }}%</small>
+        </div>
+
+    </article>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+    <h3>No attempts yet</h3>
+    <p>Complete a quiz to see your results here.</p>
+    <a class="primary-btn" href="{{ url_for('home') }}">
+        Explore decks →
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

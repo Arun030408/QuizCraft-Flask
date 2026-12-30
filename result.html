@@ -1,0 +1,90 @@
+
+{% extends "base.html" %}
+
+{% block title %}QuizCraft | Results{% endblock %}
+{% block page_heading %}Quiz completed{% endblock %}
+
+{% block content %}
+
+<section class="result-card">
+    <div class="result-symbol">✓</div>
+
+    <span class="eyebrow">SESSION COMPLETE</span>
+
+    <h1>Quiz completed!</h1>
+
+    <p class="muted">
+        You finished <b>{{ deck_name }}</b>.
+    </p>
+
+    <div class="score-display">
+        <strong>{{ score }}<span> / {{ total }}</span></strong>
+        <small>{{ percentage }}% score</small>
+    </div>
+
+    <div class="bar score-bar">
+        <span style="width: {{ percentage }}%"></span>
+    </div>
+
+    <div class="result-actions">
+        <a class="primary-btn" href="{{ url_for('restart') }}">
+            Back to dashboard →
+        </a>
+
+        <a class="secondary-btn" href="{{ url_for('stats') }}">
+            View statistics
+        </a>
+    </div>
+</section>
+
+<section class="section-heading">
+    <div>
+        <span class="eyebrow">LEARNING REVIEW</span>
+        <h2>Answer review</h2>
+    </div>
+</section>
+
+<div class="history-list">
+
+    {% for item in answers %}
+
+    <article class="history-row">
+
+        <div>
+            <b>{{ loop.index }}. {{ item.question }}</b>
+
+            <small>
+                Your answer: {{ item.submitted or "Not answered" }}
+            </small>
+
+            {% if not item.is_correct %}
+            <small>
+                Correct answer: {{ item.correct_answer }}
+            </small>
+            {% endif %}
+        </div>
+
+        <div class="history-score">
+
+            {% if item.is_correct %}
+                <b class="success-text">Correct ✓</b>
+            {% else %}
+                <b style="color: #f0443e;">Incorrect ✕</b>
+            {% endif %}
+
+        </div>
+
+    </article>
+
+    {% else %}
+
+    <div class="empty-state">
+        <p>No answer review available.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
+

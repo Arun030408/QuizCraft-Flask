@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+{% block title %}QuizCraft | Dashboard{% endblock %}
+{% block page_heading %}Your learning dashboard{% endblock %}
+
+{% block content %}
+
+<section class="hero-panel">
+  <div class="hero-main">
+    <div class="progress-ring" style="--progress: {{ (completed / 4 * 100) if completed else 0 }}%">
+      <div>
+        <strong>{{ (completed / 4 * 100)|int if completed else 0 }}<small>%</small></strong>
+        <span>complete</span>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <div class="status-line"><span class="green-dot"></span> Your practice journey</div>
+      <h1>Build knowledge, one quiz at a time.</h1>
+      <p>Choose a deck, challenge yourself, and track your progress as you learn.</p>
+      <a class="primary-btn" href="#decks">Explore quiz decks <span>→</span></a>
+    </div>
+  </div>
+
+  <div class="hero-metrics">
+    <div><span>Quiz attempts</span><b>{{ attempts }}</b></div>
+    <div><span>Available decks</span><b>{{ total_decks }}</b></div>
+    <div><span>Best score</span><b>{{ best|int }}<small>%</small></b></div>
+    <div><span>Learning status</span><b class="success-text">In progress</b></div>
+  </div>
+</section>
+
+<section class="section-heading" id="decks">
+  <div>
+    <span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span>
+    <h2>Your quiz decks</h2>
+  </div>
+  <span class="muted">{{ total_decks }} deck{{ '' if total_decks == 1 else 's' }} available</span>
+</section>
+
+{% if decks %}
+<div class="deck-grid">
+
+  {% for name, questions in decks.items() %}
+  <article class="deck-card">
+
+    <div class="deck-top">
+      <span class="deck-icon">{{ loop.index }}</span>
+      <span class="deck-tag">QUIZ DECK</span>
+    </div>
+
+    <h3>{{ name }}</h3>
+
+    <p>{{ questions|length }} question{{ '' if questions|length == 1 else 's' }} · Practice at your pace</p>
+
+    <form method="GET" action="{{ url_for('play', deck_name=name) }}">
+      <input type="hidden" name="start" value="1">
+
+      <label class="field-label" for="player-{{ loop.index }}">
+        Learner name
+      </label>
+
+      <input
+        class="answer-input"
+        id="player-{{ loop.index }}"
+        type="text"
+        name="player"
+        placeholder="Enter your name"
+        maxlength="30"
+        autocomplete="off"
+      >
+
+      <button class="primary-btn submit-btn" type="submit">
+        Start quiz →
+      </button>
+    </form>
+
+  </article>
+  {% endfor %}
+
+</div>
+
+{% else %}
+<div class="empty-state">
+  <div class="empty-icon">＋</div>
+  <h3>No quiz decks found</h3>
+  <p>Add your quiz questions to <code>decks.json</code> to see them here.</p>
+</div>
+{% endif %}
+
+<section class="bottom-banner">
+  <div>
+    <span class="eyebrow">A LITTLE PROGRESS ADDS UP</span>
+    <h2>Practice makes progress.</h2>
+    <p>Every attempt is a chance to understand something better.</p>
+  </div>
+  <a class="secondary-btn" href="{{ url_for('stats') }}">View my statistics ↗</a>
+</section>
+
+{% endblock %}
