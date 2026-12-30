@@ -1,0 +1,66 @@
+{
+    "India GK": [
+        {
+            "text": "What is the capital of India?",
+            "answer": "New Delhi",
+            "choices": [
+                "A) Mumbai",
+                "B) New Delhi",
+                "C) Chennai",
+                "D) Kolkata"
+            ]
+        },
+        {
+            "text": "Which is the national animal of India?",
+            "answer": "Bengal tiger",
+            "choices": [
+                "A) Asiatic lion",
+                "B) Bengal tiger",
+                "C) Elephant",
+                "D) Leopard"
+            ]
+        },
+        {
+            "text": "Which planet is known as the Red Planet?",
+            "answer": "Mars",
+            "choices": [
+                "A) Venus",
+                "B) Jupiter",
+                "C) Mars",
+                "D) Saturn"
+            ]
+        }
+    ],
+    "Python Basics": [
+        {
+            "text": "Which keyword is used to define a function in Python?",
+            "answer": "def",
+            "choices": [
+                "A) function",
+                "B) define",
+                "C) def",
+                "D) fun"
+            ]
+        },
+        {
+            "text": "Which data type stores True or False?",
+            "answer": "bool",
+            "choices": [
+                "A) str",
+                "B) int",
+                "C) list",
+                "D) bool"
+            ]
+        },
+        {
+            "text": "Which symbol starts a comment in Python?",
+            "answer": "#",
+            "choices": [
+                "A) //",
+                "B) #",
+                "C) <!--",
+                "D) **"
+            ]
+        }
+    ]
+}
